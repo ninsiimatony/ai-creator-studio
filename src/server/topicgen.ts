@@ -81,6 +81,15 @@ async function backfillHistory(db: D1Database, ai: NonNullable<WorkerEnv["AI"]>,
  * roll a story DNA in code for each, let the AI write 2 ideas per DNA and say how "typical" each is,
  * keep the less typical one, then throw away anything too close to an earlier story.
  */
+// Stage 1B (29 Nov 2026): vary the shape of Tony Ninsiima stories so videos do not look like one template.
+const FORMATS = [
+  "one single long story told from start to end",
+  "part 1 of a 3-part series about the same hero (end on a question that makes people want part 2)",
+  "a 'what happened next' sequel: the hero years later",
+  "told as a letter or a voice message the hero leaves behind",
+  "two timelines: today and the day that changed everything",
+];
+
 async function makeTopics(env: WorkerEnv, channel: number, count: number): Promise<string> {
   const db = env.DB!;
   const ai = env.AI!;
@@ -127,7 +136,7 @@ async function makeTopics(env: WorkerEnv, channel: number, count: number): Promi
       {
         role: "user",
         content:
-          dnas.map((d, i) => `${i + 1}. ${dnaLine(channel, d)}`).join("\n") +
+          dnas.map((d, i) => `${i + 1}. ${dnaLine(channel, d)}${channel === 1 ? "; format: " + FORMATS[(i + new Date().getUTCDate()) % FORMATS.length] : ""}`).join("\n") +
           (recent.length ? `\n\nStories already made (do NOT resemble these):\n${recent.join("\n")}` : "") +
           (titles.length ? `\n\nWhat people talk about this week (loose inspiration only, never copy):\n${titles.slice(0, 8).join("\n")}` : "") +
           (winning ? `\n\nThemes that did well (use as light inspiration for at most 2 of the ideas): ${winning}` : ""),

@@ -33,6 +33,22 @@ async function totals(token: string, start: Date, end: Date) {
 const change = (now: number, before: number) =>
   before === 0 ? (now === 0 ? "same" : "new") : `${now >= before ? "+" : ""}${Math.round(((now - before) / before) * 100)}%`;
 
+
+// Stage 1A (29 Nov 2026): progress toward the YouTube Partner Program (1,000 subscribers + 4,000 watch hours in 365 days).
+async function progressLine(label: string, token: string, end: Date): Promise<string> {
+  try {
+    const t = await totals(token, addDays(end, -364), end);
+    let subs = -1;
+    const r = await fetch("https://www.googleapis.com/youtube/v3/channels?part=statistics&mine=true", { headers: { authorization: `Bearer ${token}` } });
+    if (r.ok) subs = Number(((await r.json()) as { items?: { statistics?: { subscriberCount?: string } }[] }).items?.[0]?.statistics?.subscriberCount ?? -1);
+    const hours = Math.round(t.minutes / 60);
+    const subTxt = subs >= 0 ? `${subs}/1000 subs (${Math.min(100, Math.round((subs / 1000) * 100))}%)` : "subs unknown";
+    return `${label}: ${subTxt}, ${hours}/4000 watch hours (${Math.min(100, Math.round((hours / 4000) * 100))}%)`;
+  } catch {
+    return `${label}: could not read`;
+  }
+}
+
 export async function runWeeklyReport(env: WorkerEnv, force = false): Promise<string> {
   const db = env.DB;
   if (!db || !env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return "not configured";
@@ -184,7 +200,21 @@ export async function runWeeklyReport(env: WorkerEnv, force = false): Promise<st
     } catch (e) {
       ch3Line = `\n\n🌍 Wild Wonders World numbers could not be read (${String(e instanceof Error ? e.message : e).slice(0, 80)}).`;
     }
-    await send(`📈 Weekly report (Tony Ninsiima)\n\n${facts}\n\n${tips ? `💡 Tips\n${tips}` : ""}${themeLine}${paceLine}${ch2Line}${ch3Line}`.slice(0, 3900));
+    let progress = "";
+    try {
+      const lines = [await progressLine("Tony Ninsiima", accessToken, end)];
+      for (const [slot, name] of [[2, "Little Hope Tales"], [3, "Wild Wonders World"], [4, "Night Tales Uganda"]] as const) {
+        try {
+          if (await channelConnected(db, slot)) lines.push(await progressLine(name, (await getAccessToken2(db, env as any, fetch, slot)).accessToken, end));
+        } catch {
+          lines.push(`${name}: could not read`);
+        }
+      }
+      progress = `\n\n🏁 Progress to getting paid (1,000 subs + 4,000 watch hours, last 365 days)\n${lines.join("\n")}`;
+    } catch {
+      /* optional */
+    }
+    await send(`📈 Weekly report (Tony Ninsiima)\n\n${facts}\n\n${tips ? `💡 Tips\n${tips}` : ""}${themeLine}${paceLine}${ch2Line}${ch3Line}${progress}`.slice(0, 3900));
     if (!force) await db.prepare("INSERT OR IGNORE INTO weekly_reports (week, sent_at) VALUES (?, ?)").bind(week, now.toISOString()).run();
     return "sent";
   } catch (e) {
