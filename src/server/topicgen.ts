@@ -174,8 +174,16 @@ async function makeTopics(env: WorkerEnv, channel: number, count: number): Promi
         continue;
       }
     }
-    const r = await db.prepare("INSERT OR IGNORE INTO extra_topics (topic, created_at, channel) VALUES (?, ?, ?)").bind(c.t, new Date().toISOString(), channel).run();
+    // Stage 2A (29 Nov 2026): a "3-part series" premise becomes Part 1, and Parts 2 and 3 are queued right behind it (same hero, same names).
+    const isSeries = channel === 1 && (n + new Date().getUTCDate()) % FORMATS.length === 1;
+    const topicText = isSeries ? `PART 1 OF 3 of a series. Put "Part 1" in the title. End on a cliffhanger that makes people need Part 2. ${c.t}` : c.t;
+    const r = await db.prepare("INSERT OR IGNORE INTO extra_topics (topic, created_at, channel) VALUES (?, ?, ?)").bind(topicText, new Date().toISOString(), channel).run();
     if (!(r as { meta?: { changes?: number } }).meta?.changes) continue;
+    if (isSeries) {
+      const nowIso = new Date().toISOString();
+      await db.prepare("INSERT OR IGNORE INTO extra_topics (topic, created_at, channel) VALUES (?, ?, ?)").bind(`PART 2 OF 3 of a series. Put "Part 2" in the title. Continue straight after Part 1 with the SAME hero and the SAME names and setting; start with a one-sentence recap, then a bigger twist, end on a cliffhanger. The story so far: ${c.t}`, nowIso, channel).run();
+      await db.prepare("INSERT OR IGNORE INTO extra_topics (topic, created_at, channel) VALUES (?, ?, ?)").bind(`PART 3 OF 3, the final part of a series. Put "Part 3" in the title. Continue straight after Part 2 with the SAME hero and the SAME names and setting; start with a one-sentence recap, then bring the story to a satisfying, emotional ending. The story so far: ${c.t}`, nowIso, channel).run();
+    }
     added++;
     await saveDna(db, channel, dnas[n]!);
     if (vecs) {
