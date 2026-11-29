@@ -406,6 +406,23 @@ const CH4_PHOTOS = {
   "115-goat-market-ghost-goat": { who: "m", must: [/goat|goats|market|herder|herders|animal|eyes|stare|ghost|spirit/] },
   "116-matooke-steaming-ghost-hands": { who: "f", must: [/matooke|banana|leaves|steam|steaming|cook|cooking|kitchen|women|hands|ghost|spirit/] },
   "117-school-teacher-ghost-pupil-doorway": { who: "f", must: [/teacher|school|pupil|exercise|books|marking|grading|doorway|veranda|ghost|spirit/] },
+  "118-market-tomato-spirit-reflection": { who: "f", must: [/market|tomato|tomatoes|stall|vendor|seller|basin|reflection|ghost|spirit/] },
+  "119-boda-bridge-child-spirit": { who: "m", must: [/boda|rider|bridge|swamp|railing|child|ghost|spirit/] },
+  "120-coffee-farmer-eyes-leaves": { who: "m", must: [/coffee|farmer|hillside|beans|leaves|eyes|ghost|spirit/] },
+  "121-girl-bicycle-different-shadow": { who: "f", must: [/girl|schoolgirl|bicycle|road|shadow|school|ghost|spirit/] },
+  "122-elders-courtyard-spirit-guest": { who: "any", must: [/elders|courtyard|mats|meal|village|guest|ghost|spirit/] },
+  "123-beach-net-mender-lake-spirit": { who: "m", must: [/net|fishing|beach|island|ssese|lake|old man|spirit|ghost/] },
+  "124-wedding-photographer-extra-guest": { who: "m", must: [/wedding|photographer|camera|photo|guest|garden|ghost|spirit/] },
+  "125-girl-rag-doll-wall-shadow": { who: "f", must: [/girl|doll|verandah|shadow|wall|child|ghost|spirit/] },
+  "126-tailor-sewing-machine-elder-hands": { who: "m", must: [/tailor|sewing|machine|cloth|shop|hands|elder|ghost|spirit/] },
+  "127-rice-paddy-scarecrow-turned-head": { who: "m", must: [/rice|paddy|farmer|scarecrow|field|head|ghost|spirit/] },
+  "128-clinic-bench-mother-faceless-doctor": { who: "f", must: [/clinic|hospital|mother|baby|bench|corridor|doctor|faceless|ghost|spirit/] },
+  "129-boy-safari-ants-spirit-boy": { who: "m", must: [/boy|ants|safari|yard|child|mirror|ghost|spirit/] },
+  "130-fm-radio-studio-ghost-guest": { who: "any", must: [/radio|studio|presenter|microphone|guest|fm|chair|ghost|spirit/] },
+  "131-cassava-drying-roof-spirit-children": { who: "f", must: [/cassava|drying|rock|hut|roof|children|woman|ghost|spirit/] },
+  "132-coach-window-reflection-seatmate": { who: "f", must: [/bus|coach|window|reflection|traveller|traveler|equator|seat|ghost|spirit/] },
+  "133-welder-sparks-tall-figure": { who: "m", must: [/welder|welding|sparks|workshop|roadside|figure|ghost|spirit/] },
+  "134-grave-flowers-family-spirit-child": { who: "any", must: [/grave|flowers|family|banana|garden|child|smile|ghost|spirit/] },
 };
 // Photos with blood/claws/gore: never used as thumbnails, and used inside videos only when no gentler photo fits (YouTube age-restriction risk).
 const CH4_GORY = ["ghost-crawling", "woman-fallen-ghost", "ghost-over-girl-house", "boy-ghost-graveyard"];
