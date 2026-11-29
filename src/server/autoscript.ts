@@ -42,6 +42,11 @@ const SYSTEM =
   "You write narration for faceless YouTube documentary videos. Plain spoken English, short clear sentences, " +
   "vivid and accurate, no stage directions, no markdown, no emojis, no headings, never mention scenes or the camera.";
 
+// Stage 2B (29 Nov 2026): strong first 30 seconds. Old prompts kept in docs/autoscript.ts.v-before-stage2.bak
+const HOOK =
+  " The FIRST 3 sentences of the whole video must grab the listener at once: start in the middle of the most gripping moment, a shocking line, or a question they must have answered. " +
+  "No greeting, no 'welcome', no slow scene-setting, no summary of what the video is about. The real story or the main surprise must begin within the first 30 seconds. ";
+
 const SYSTEM_EMOTIONAL =
   "You write narration for faceless YouTube videos that tell gripping, dramatic human stories about love, heartbreak, betrayal, cheating, family and fresh love (fiction). " +
   "Tell it like a gripping story told to a friend: plain spoken English, short sentences, strong emotion, real dialogue (use phrases like she said, he whispered), named characters, small vivid details, secrets, tension and at least one big twist or shock. " +
@@ -115,7 +120,7 @@ export async function writeOutline(p: {
     const text = await ask(
     p.ai,
     [
-      { role: "system", content: systemFor(p.tone) },
+      { role: "system", content: systemFor(p.tone) + HOOK },
       {
         role: "user",
         content:
@@ -246,7 +251,7 @@ export async function writeSection(p: {
   const run = (avoid: string) => ask(
     p.ai!,
     [
-      { role: "system", content: systemFor(p.tone) },
+      { role: "system", content: systemFor(p.tone) + (first ? HOOK : "") },
       {
         role: "user",
         content:
