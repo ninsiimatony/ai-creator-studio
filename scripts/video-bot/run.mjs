@@ -1440,12 +1440,18 @@ async function main() {
     const titleDraw = lines
       .map((_, li) => `drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=short-title${li}.txt:fontsize=58:fontcolor=white:borderw=4:bordercolor=black:x=(w-text_w)/2:y=${200 + li * 76}`)
       .join(",");
+    // Shorts upgrade (29 Nov 2026): last 7 seconds show "Watch the full video on our channel" + "Subscribe" so Shorts viewers go to the long video.
+    await writeFile(path.join(WORK, "short-cta0.txt"), WONDER ? "Watch the full video" : "Watch the full story");
+    await writeFile(path.join(WORK, "short-cta1.txt"), "on our channel - Subscribe!");
+    const ctaDraw = [0, 1]
+      .map((li) => `drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:textfile=short-cta${li}.txt:fontsize=${li ? 50 : 62}:fontcolor=yellow:borderw=4:bordercolor=black:x=(w-text_w)/2:y=${1480 + li * 80}:enable='gte(t,47)'`)
+      .join(",");
     await run("ffmpeg", [
       "-y", "-ss", WONDER ? String(Math.round(total * (part === 1 ? 0.3 : 0.6))) : part === 1 ? "0" : String(Math.round(total * 0.45)), "-t", "55", "-i", final,
       "-filter_complex",
       "[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:2[bg];" +
         "[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2," +
-        titleDraw + ",format=yuv420p[v]",
+        titleDraw + "," + ctaDraw + ",format=yuv420p[v]",
       "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
       "-c:a", "aac", "-b:a", "128k", "-shortest", shortFile,
     ], { cwd: WORK });
