@@ -1028,12 +1028,16 @@ async function main() {
       }
       const frames = Math.ceil(dur * 30);
       const off = Math.round(imgT * 30);
-      const zoom = imgN % 2 === 0 ? `min(1.0+0.00025*(${off}+on),1.4)` : `max(1.4-0.00025*(${off}+on),1.0)`;
+      // Master upgrade (29 Nov 2026): 4 camera moves instead of 2 (zoom in, zoom out, zoom in + drift left, zoom in + drift right), plus a soft fade-in on each new picture.
+      const mv = imgN % 4;
+      const zoom = mv === 1 ? `max(1.4-0.00025*(${off}+on),1.0)` : `min(1.0+0.00025*(${off}+on),1.4)`;
+      const panX = mv === 2 ? `-(iw-iw/zoom)*0.35*(zoom-1)/0.4` : mv === 3 ? `+(iw-iw/zoom)*0.35*(zoom-1)/0.4` : "";
+      const fadeIn = off === 0 ? "fade=t=in:st=0:d=0.4," : "";
       const sub = `subtitles=seg.srt:force_style='FontName=DejaVu Sans,FontSize=20,Bold=1,Outline=2,Shadow=0,MarginV=36'`;
       const vfs = curClip
         ? `scale=2240:1260:force_original_aspect_ratio=increase,crop=2240:1260,fps=30,vignette=PI/4,${CHANNEL === 4 ? "eq=brightness=0.08:gamma=1.22:saturation=1.1," : ""}format=yuv420p,${sub}`
         : curImg
-        ? `${curWide ? "scale=2240:1260" : "scale=2240:2240,crop=2240:1260"},zoompan=z='${zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=30,vignette=PI/4,${CHANNEL === 4 ? "eq=brightness=0.08:gamma=1.22:saturation=1.1," : ""}format=yuv420p,${sub}`
+        ? `${curWide ? "scale=2240:1260" : "scale=2240:2240,crop=2240:1260"},zoompan=z='${zoom}':x='iw/2-(iw/zoom/2)${panX}':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=30,vignette=PI/4,${CHANNEL === 4 ? "eq=brightness=0.08:gamma=1.22:saturation=1.1," : ""}${fadeIn}format=yuv420p,${sub}`
         : `fps=30,format=yuv420p,${sub}`;
       const segS = path.join(WORK, `seg${id}.mp4`);
       await ffmpeg(
