@@ -1139,9 +1139,11 @@ async function main() {
       clip = null;
     }
     const seg = path.join(WORK, `seg${id}.mp4`);
-    const picZoom = i % 2 === 0 ? `min(1.0+0.00025*on,1.35)` : `max(1.35-0.00025*on,1.0)`;
+    const picMv = i % 4; // master upgrade: same 4 camera moves for Channel 3's pictures
+    const picZoom = picMv === 1 ? `max(1.35-0.00025*on,1.0)` : `min(1.0+0.00025*on,1.35)`;
+    const picPan = picMv === 2 ? `-(iw-iw/zoom)*0.35*(zoom-1)/0.35` : picMv === 3 ? `+(iw-iw/zoom)*0.35*(zoom-1)/0.35` : "";
     const vf = pic
-      ? `scale=2240:2240,crop=2240:1260,zoompan=z='${picZoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=30,format=yuv420p,subtitles=seg.srt:force_style='FontName=DejaVu Sans,FontSize=20,Bold=1,Outline=2,Shadow=0,MarginV=36'`
+      ? `scale=2240:2240,crop=2240:1260,zoompan=z='${picZoom}':x='iw/2-(iw/zoom/2)${picPan}':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=30,format=yuv420p,subtitles=seg.srt:force_style='FontName=DejaVu Sans,FontSize=20,Bold=1,Outline=2,Shadow=0,MarginV=36'`
       :
       (clip ? `scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},` : "") +
       // Channel 2: turn normal clips into a painted cartoon look (many more clips to choose from, so no repeats).
