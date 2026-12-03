@@ -448,6 +448,11 @@ const CH4_PHOTOS = {
   "157-bwindi-forest-tourists-spirit": { who: "any", must: [/forest|bwindi|gorilla|tourist|ranger|ghost|spirit/] },
   "158-wedding-cake-kids-ghost-bride-reflection": { who: "any", must: [/wedding|cake|children|bride|reflection|ghost|spirit/] },
   "159-ice-cream-bicycle-ghost-queue": { who: "any", must: [/ice cream|seller|children|queue|bicycle|ghost|spirit/] },
+  "100-night-guard-gate-lantern-spirit": { who: "m", must: [/guard|gate|watchman|lantern|night|ghost|spirit/] },
+  "101-girl-chalk-drawing-ghost-friend": { who: "f", must: [/girl|child|chalk|drawing|friend|ghost|spirit/] },
+  "102-passion-fruit-seller-umbrella-ghost-mirror": { who: "f", must: [/market|seller|vendor|fruit|mirror|woman|ghost|spirit/] },
+  "103-cattle-herder-dawn-spirit-calf": { who: "m", must: [/cattle|cow|calf|herd|farmer|pasture|ghost|spirit/] },
+  "104-kite-boy-rooftop-ghost-woman": { who: "m", must: [/kite|boy|roof|woman|ghost|spirit/] },
 };
 // Photos with blood/claws/gore: never used as thumbnails, and used inside videos only when no gentler photo fits (YouTube age-restriction risk).
 const CH4_GORY = ["ghost-crawling", "woman-fallen-ghost", "ghost-over-girl-house", "boy-ghost-graveyard"];

@@ -2,6 +2,9 @@
 
 Older history is kept in git (`git log`). Every change below is a new commit; nothing old was deleted.
 
+
+## 2026-12-03 — Night Tales photos
+- Added 5 new Channel 4 photos (100-104): night guard at gate, girl with chalk ghost friend, passion fruit seller, cattle herder dawn, kite boy on rooftop. Library now 163. Nothing deleted.
 ## 2026-11-12 — Big upgrade, stage 1 (from the November 2026 research report)
 
 Safety
