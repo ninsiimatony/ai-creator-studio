@@ -453,6 +453,7 @@ const CH4_PHOTOS = {
   "102-passion-fruit-seller-umbrella-ghost-mirror": { who: "f", must: [/market|seller|vendor|fruit|mirror|woman|ghost|spirit/] },
   "103-cattle-herder-dawn-spirit-calf": { who: "m", must: [/cattle|cow|calf|herd|farmer|pasture|ghost|spirit/] },
   "104-kite-boy-rooftop-ghost-woman": { who: "m", must: [/kite|boy|roof|woman|ghost|spirit/] },
+  "105-laundry-sheets-ghost-child-compound": { who: "f", must: [/laundry|washing|sheets|woman|child|compound|ghost|spirit/] },
 };
 // Photos with blood/claws/gore: never used as thumbnails, and used inside videos only when no gentler photo fits (YouTube age-restriction risk).
 const CH4_GORY = ["ghost-crawling", "woman-fallen-ghost", "ghost-over-girl-house", "boy-ghost-graveyard"];
