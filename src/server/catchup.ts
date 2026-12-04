@@ -25,12 +25,15 @@ export function videoMinutes(slot: number, day: string): number {
 }
 
 /** Days (UTC, 0 = Sunday) when channel 2 posts: Monday, Wednesday, Saturday. */
-export const CH2_DAYS = [1, 3, 6];
+export const CH2_DAYS = [0, 1, 2, 3, 4, 5, 6]; // 4 Dec 2026: Tony chose 1 video every day on every channel (old: [1, 3, 6])
 /** Since 2026-11-16 (YouTube: mass-produced content is not paid): Channel 1 posts 4 days a week, Channel 3 four days, Channel 4 four days (UTC, 0 = Sunday). */
-export const CH1_DAYS = [1, 3, 5, 0];
-export const CH3_DAYS = [2, 4, 6, 0];
-export const CH4_DAYS = [1, 3, 5, 6];
-const SLOT_MINUTES_UTC = [11 * 60 + 17, 16 * 60 + 17, 22 * 60 + 17, 23 * 60 + 17, 19 * 60 + 17, 1 * 60 + 30, 7 * 60 + 30]; // slots 5 and 6 = fourth channel (Night Tales Uganda, Luganda horror): start 05:30 and 11:30 Oman, ready about 06:00 and 12:00 Oman; slot 4 = third channel (wildlife, space and old-world documentaries): starts 23:17 Oman, live about 3:30 PM New York; // main channel starts 15:17, 20:17, 02:17 Oman (live ~7 AM, 12 PM, 6 PM New York); slot 3 = second channel: starts 03:17 Oman (6:17 PM New York), live about 7:20 PM New York
+export const CH1_DAYS = [0, 1, 2, 3, 4, 5, 6]; // old: [1, 3, 5, 0]
+export const CH3_DAYS = [0, 1, 2, 3, 4, 5, 6]; // old: [2, 4, 6, 0]
+export const CH4_DAYS = [0, 1, 2, 3, 4, 5, 6]; // old: [1, 3, 5, 6]
+// 4 Dec 2026 times (old: [11:17, 16:17, 22:17, 23:17, 19:17, 01:30, 07:30] UTC). Each video goes live ~40 min after its start:
+// Ch1 20:17 UTC -> live ~4 PM New York / 9 PM London; Ch2 21:17 -> ~5 PM NY / 10 PM London (horror: evening);
+// Ch3 19:17 -> ~3 PM NY / 8 PM London; Ch4 15:30 -> ~7 PM Uganda (was 4:30 AM Uganda time, when nobody watches).
+const SLOT_MINUTES_UTC = [11 * 60 + 17, 16 * 60 + 17, 20 * 60 + 17, 21 * 60 + 17, 19 * 60 + 17, 15 * 60 + 30, 7 * 60 + 30]; // slots 5 and 6 = fourth channel (Night Tales Uganda, Luganda horror): start 05:30 and 11:30 Oman, ready about 06:00 and 12:00 Oman; slot 4 = third channel (wildlife, space and old-world documentaries): starts 23:17 Oman, live about 3:30 PM New York; // main channel starts 15:17, 20:17, 02:17 Oman (live ~7 AM, 12 PM, 6 PM New York); slot 3 = second channel: starts 03:17 Oman (6:17 PM New York), live about 7:20 PM New York
 const MAX_ATTEMPTS = 4;
 const LOST_AFTER_MS = 12 * 60 * 1000; // dispatched but GitHub never showed a run
 const STUCK_AFTER_MS = 100 * 60 * 1000; // run still going far too long

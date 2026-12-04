@@ -1416,7 +1416,10 @@ async function main() {
   let thumbNote = "";
   try {
     log("Making thumbnail...");
-    THUMB_FILE = await makeThumbnail(outline.title);
+    // 4 Dec 2026: big short words on the thumbnail (AI 'Thumb' line), plus a PART badge for series; falls back to the title.
+    const partM = String(outline.title).match(/\bPart\s*(\d)\b/i);
+    const thumbText = (outline.thumb && String(outline.thumb).trim()) || outline.title;
+    THUMB_FILE = await makeThumbnail(partM ? `${thumbText} | PART ${partM[1]}` : thumbText);
     await setThumbnail(id, THUMB_FILE);
     log("Thumbnail set");
   } catch (e) {

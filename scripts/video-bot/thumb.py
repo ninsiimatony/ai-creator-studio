@@ -4,6 +4,10 @@ import os
 import sys, os, random
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 bg_path, face_path, side, text, out = sys.argv[1:6]
+# 4 Dec 2026 upgrade: optional series badge passed as 'TEXT | PART 2'
+BADGE = ""
+if " | PART " in text:
+    text, BADGE = text.split(" | ", 1)
 HALF = len(sys.argv) > 6 and sys.argv[6] == "half"
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "fonts", "Anton.ttf")
@@ -14,7 +18,7 @@ PALETTES = [((255, 255, 255), (255, 214, 0)), ((255, 255, 255), (255, 70, 70)), 
 TEXT_A, TEXT_B = random.choice(PALETTES)
 GLOWS = [(255, 190, 80), (80, 170, 255), (255, 90, 120), (120, 255, 170), (200, 130, 255)]
 GLOW = random.choice(GLOWS)
-BRIGHT = random.uniform(0.55, 0.8)
+BRIGHT = random.uniform(0.85, 1.02)  # 4 Dec 2026: brighter (was 0.55-0.8; dark thumbnails get fewer clicks on phones)
 if os.environ.get("THUMB_BRIGHT"):
     BRIGHT = random.uniform(1.12, 1.28)  # Channel 4: bright thumbnails so people can see them
 SAT = random.uniform(0.9, 1.5)
@@ -24,7 +28,8 @@ bg = Image.open(bg_path).convert("RGB")
 s = max(W / bg.width, H / bg.height)
 bg = bg.resize((int(bg.width * s) + 1, int(bg.height * s) + 1), Image.LANCZOS)
 bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
-bg = ImageEnhance.Color(ImageEnhance.Brightness(bg).enhance(BRIGHT)).enhance(SAT).convert("RGBA")
+bg = ImageEnhance.Color(ImageEnhance.Brightness(bg).enhance(BRIGHT)).enhance(SAT)
+bg = ImageEnhance.Contrast(bg).enhance(1.18).filter(ImageFilter.UnsharpMask(radius=2, percent=80, threshold=3)).convert("RGBA")  # punchier and sharper
 # dark gradient under the text side
 ov = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(ov)
 for x in range(W):
@@ -67,7 +72,7 @@ def layout(size):
         else: lines.append(cur); cur = w
     if cur: lines.append(cur)
     return f, lines
-size = 130
+size = 170 if len(words) <= 4 else 130  # short text = bigger letters
 while True:
     f, lines = layout(size)
     if (len(lines) <= 3 and all(ImageDraw.Draw(Image.new("RGB", (1, 1))).textlength(l, font=f) <= area_w for l in lines)) or size <= 60: break
@@ -83,4 +88,9 @@ for i, l in enumerate(lines):
 if TILT:
     tl = tl.rotate(TILT, resample=Image.BICUBIC, center=(area_x + area_w // 2, H // 2))
 bg = Image.alpha_composite(bg, tl)
+if BADGE:
+    bf = ImageFont.truetype(FONT, 62); bd = ImageDraw.Draw(bg)
+    tw = int(bd.textlength(BADGE, font=bf)); bx = 34 if side == "right" else W - tw - 74
+    bd.rounded_rectangle((bx, 30, bx + tw + 40, 112), radius=16, fill=(230, 30, 40, 255))
+    bd.text((bx + 20, 34), BADGE, font=bf, fill=(255, 255, 255))
 bg.convert("RGB").save(out, quality=90)

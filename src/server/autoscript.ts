@@ -83,11 +83,18 @@ export function sectionCount(minutes: number): number {
 }
 
 /** Parse "1. Heading" style lines into a clean list. */
-export function parseOutline(text: string, want: number): { title: string; sections: string[] } {
+export function parseOutline(text: string, want: number): { title: string; sections: string[]; thumb?: string } {
   const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   let title = "";
+  let thumb = "";
   const sections: string[] = [];
   for (const l of lines) {
+    // 4 Dec 2026: short thumbnail text (2-4 big words read better on phones than the whole title)
+    const th = l.match(/^thumb(?:nail)?(?:\s*text)?\s*[:\-]\s*(.+)$/i);
+    if (th) {
+      thumb = th[1]!.replace(/["*<>]/g, "").trim().split(/\s+/).slice(0, 4).join(" ");
+      continue;
+    }
     const t = l.match(/^title\s*[:\-]\s*(.+)$/i);
     if (t) {
       title = t[1]!.replace(/["*]/g, "").trim();
@@ -96,7 +103,7 @@ export function parseOutline(text: string, want: number): { title: string; secti
     const m = l.match(/^(?:\d+[.)]|[-*•])\s*(.+)$/);
     if (m) sections.push(m[1]!.replace(/\*+/g, "").trim());
   }
-  return { title, sections: sections.slice(0, want) };
+  return { title, sections: sections.slice(0, want), ...(thumb ? { thumb } : {}) };
 }
 
 export async function writeOutline(p: {
@@ -106,13 +113,13 @@ export async function writeOutline(p: {
   topic: string;
   minutes: number;
   tone?: Tone;
-}): Promise<{ title: string; sections: string[] }> {
+}): Promise<{ title: string; sections: string[]; thumb?: string }> {
   if (!p.ai) throw new AppError("The free AI writer is not available on this deployment.");
   const want = sectionCount(p.minutes);
   // Channel memory: scary stories are channel 2, wonder documentaries channel 3, the rest channel 1.
   const channel = p.tone === "scary" ? 2 : p.tone === "wonder" ? 3 : 1;
   let avoid = "";
-  let out = { title: "", sections: [] as string[] };
+  let out: { title: string; sections: string[]; thumb?: string } = { title: "", sections: [] as string[] };
   let titleVec: string | null = null;
   let planVec: string | null = null;
   let planText = "";
@@ -134,6 +141,7 @@ export async function writeOutline(p: {
             : p.tone === "wonder"
             ? `Title: <a curiosity-driven title under 60 characters, Title Case, that promises one specific amazing fact or question about THIS topic and that the video really answers. No clickbait words (Shocking, You Won't Believe, Terrifying), no false claims Write it in clear, simple English that viewers in the USA, UK and Canada search for: put the most searchable words about the story first (for example the situation, relationship or topic people would type), keep it honest, and if the topic says Part 1, Part 2 or Part 3 keep that in the title.>\n`
             : `Title: <a catchy YouTube title>\n`) +
+          `Thumb: <2 to 4 BIG, simple words for the thumbnail picture that make people curious about THIS video (not the same words as the title, no 'Part', honest, no clickbait)>\n` +
           `1. <section heading>\n2. <section heading>\n... up to ${want}.\n\n` +
           (p.tone === "scary"
             ? `Write exactly ${want} sections. Split them into THREE stories of about the same length, in order. The heading of the first section of each story starts with "Story 1:", "Story 2:" or "Story 3:" followed by a short name for that story; other headings name a concrete event. Make each story scarier than the one before.`
@@ -169,7 +177,7 @@ export async function writeOutline(p: {
   if (titleVec) await saveVec(p.db, channel, "title", out.title || p.topic, titleVec).catch(() => {});
   if (planVec) await saveVec(p.db, channel, "plan", planText, planVec).catch(() => {});
   await recordUsage(p.db, p.userId, "script", SCRIPT_MODEL, p.topic.length, 0, 0);
-  return { title: out.title || p.topic, sections: out.sections };
+  return { title: out.title || p.topic, sections: out.sections, ...(out.thumb ? { thumb: out.thumb } : {}) };
 }
 
 /** One stock-footage search phrase per scene sentence, so the picture matches what the narration says. */
