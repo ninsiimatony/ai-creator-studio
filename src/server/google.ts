@@ -58,7 +58,7 @@ export function buildAuthUrl(p: {
     response_type: "code",
     scope: SCOPES.join(" "),
     access_type: "offline",
-    prompt: "consent",
+    prompt: "consent select_account", // 4 Dec 2026: always show the account chooser (Google was silently picking the first signed-in account)
     state: p.state,
     code_challenge: p.challenge,
     code_challenge_method: "S256",
