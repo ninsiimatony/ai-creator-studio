@@ -47,6 +47,8 @@ function nightPrompt(chunk, n, g = null) {
   const cam = CAMERAS[(n + PIC_OFFSET) % CAMERAS.length];
   const light = NIGHT_LIGHTS[(n * 3 + PIC_OFFSET) % NIGHT_LIGHTS.length];
   if (CHANNEL === 4) return `Terrifying realistic horror film still at night in rural Uganda: mud-brick houses, red dirt path, banana trees, mist, faint lantern light, dark shadows, cinematic, grainy, no text. ${g === "m" ? "Any person shown is a Ugandan man, seen from behind or in shadow. " : g === "f" ? "Any person shown is a Ugandan woman, seen from behind or in shadow. " : ""}${cam}. ${light}. Scene: ${chunk}`.slice(0, 590);
+  // 5 Dec 2026: was "dark night photograph, deep shadows, muted colors" -> pictures came out almost black. Now bright, clear and with the goblin visible.
+  if (CHANNEL === 2) return `Spooky but CLEARLY VISIBLE cinematic horror movie still, well lit by warm lantern light and blue moonlight, rich colors, sharp detail, everything easy to see, a small mischievous green goblin with big glowing eyes visible in the scene, no gore, no blood, no people's faces, no text, no words. Camera: ${cam}. Scene: ${chunk}`;
   return `Realistic dark night photograph, eerie and quiet, slightly grainy amateur camera look, deep shadows, muted colors, no people's faces, no text, no words. Camera: ${cam}. Lighting: ${light}. Scene: ${chunk}`;
 }
 function goblinPrompt(chunk, n) {
@@ -785,7 +787,7 @@ async function makeThumbnail(title) {
   await run("python3", [
     path.join(here, "thumb.py"), src, face === "none" ? "none" : path.join(here, "faces", `${face}.png`),
     face === "pointing" ? "left" : "right", title, out, mode === "person" || (libUsed && CHANNEL !== 4) ? "half" : "full",
-  ], CHANNEL === 4 ? { env: { ...process.env, THUMB_BRIGHT: "1" } } : {});
+  ], CHANNEL === 4 || CHANNEL === 2 ? { env: { ...process.env, THUMB_BRIGHT: "1" } } : {});
   return out;
 }
 
@@ -1066,9 +1068,9 @@ async function main() {
       const fadeIn = off === 0 ? "fade=t=in:st=0:d=0.4," : "";
       const sub = `subtitles=seg.srt:force_style='FontName=DejaVu Sans,FontSize=20,Bold=1,Outline=2,Shadow=0,MarginV=36'`;
       const vfs = curClip
-        ? `scale=2240:1260:force_original_aspect_ratio=increase,crop=2240:1260,fps=30,vignette=PI/4,${CHANNEL === 4 ? "eq=brightness=0.08:gamma=1.22:saturation=1.1," : ""}format=yuv420p,${sub}`
+        ? `scale=2240:1260:force_original_aspect_ratio=increase,crop=2240:1260,fps=30,vignette=PI/4,${CHANNEL === 4 ? "eq=brightness=0.08:gamma=1.22:saturation=1.1," : CHANNEL === 2 ? "eq=brightness=0.06:gamma=1.35:saturation=1.15," : ""}format=yuv420p,${sub}`
         : curImg
-        ? `${curWide ? "scale=2240:1260" : "scale=2240:2240,crop=2240:1260"},zoompan=z='${zoom}':x='iw/2-(iw/zoom/2)${panX}':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=30,vignette=PI/4,${CHANNEL === 4 ? "eq=brightness=0.08:gamma=1.22:saturation=1.1," : ""}${fadeIn}format=yuv420p,${sub}`
+        ? `${curWide ? "scale=2240:1260" : "scale=2240:2240,crop=2240:1260"},zoompan=z='${zoom}':x='iw/2-(iw/zoom/2)${panX}':y='ih/2-(ih/zoom/2)':d=1:s=${W}x${H}:fps=30,vignette=PI/4,${CHANNEL === 4 ? "eq=brightness=0.08:gamma=1.22:saturation=1.1," : CHANNEL === 2 ? "eq=brightness=0.06:gamma=1.35:saturation=1.15," : ""}${fadeIn}format=yuv420p,${sub}`
         : `fps=30,format=yuv420p,${sub}`;
       const segS = path.join(WORK, `seg${id}.mp4`);
       await ffmpeg(
