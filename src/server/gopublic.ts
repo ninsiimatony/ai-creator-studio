@@ -48,7 +48,14 @@ export async function listPrivate(db: D1Database, env: WorkerEnv, userId: string
       minutes: minutesOf(String(v.contentDetails?.duration ?? "")),
       when: String(v.snippet?.publishedAt ?? ""),
     }));
-  return { channelTitle: title, videos };
+  // 5 Dec 2026: videos Tony chose to keep hidden (e.g. the black Little Hope Tales video) are left off this list. They stay private on YouTube.
+  let skip = new Set<string>();
+  try {
+    skip = new Set((((await db.prepare("SELECT id FROM hidden_videos").all()) as { results?: { id: string }[] }).results ?? []).map((r) => r.id));
+  } catch {
+    /* table missing: show everything */
+  }
+  return { channelTitle: title, videos: videos.filter((v) => !skip.has(v.id)) };
 }
 
 export async function makePublic(db: D1Database, env: WorkerEnv, userId: string, channel: number, videoId: string, f: F = fetch) {
