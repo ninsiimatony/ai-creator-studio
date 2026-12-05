@@ -1,0 +1,27 @@
+name: Hide videos (make private, never delete)
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel 1-4"
+        required: true
+      ids:
+        description: "Video IDs, comma-separated"
+        required: true
+permissions:
+  contents: read
+jobs:
+  hide:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Make the videos private
+        env:
+          STUDIO_URL: https://youtube-automation-platform.ninsiimatony.workers.dev
+          AUTOMATION_SECRET: ${{ secrets.AUTOMATION_SECRET }}
+          CHANNEL: ${{ inputs.channel }}
+          IDS: ${{ inputs.ids }}
+        run: node scripts/video-bot/hide.mjs
