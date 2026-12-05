@@ -80,7 +80,7 @@ let AI_ALLOWANCE_GONE = false; // set when Workers AI says the free daily allowa
 // KOKORO_CHANNELS (repo variable, default "3"), because it adds about 8 minutes per video and the private repo has
 // 2,000 free GitHub minutes a month. One fixed voice per channel so each channel sounds like itself.
 // (Functions, not constants: CHANNEL is defined further down this file.)
-const kokoroOn = () => (process.env.KOKORO_CHANNELS || "3").split(",").map((x) => x.trim()).includes(String(CHANNEL));
+const kokoroOn = () => (process.env.KOKORO_CHANNELS || "2,3").split(",").map((x) => x.trim()).includes(String(CHANNEL));
 const kokoroVoice = () => CHANNEL === 3 ? { voice: "bm_george", lang: "en-gb", speed: 0.95 } : CHANNEL === 2 ? { voice: "am_michael", lang: "en-us", speed: 0.9 } : { voice: "af_heart", lang: "en-us", speed: 0.97 };
 let kokoro = null; // { proc, waiters, ready }
 let kokoroFails = 0;
