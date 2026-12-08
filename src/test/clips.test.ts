@@ -17,7 +17,8 @@ describe("channel 3 clip finder", () => {
     expect(sourceOrder("old farm life in the 1950s", 0)[0]).toBe("archive");
     expect(sourceOrder("a humpback whale", 0)[0]).toBe("pexels");
     expect(sourceOrder("a humpback whale", 1)[0]).toBe("pixabay");
-    expect(sourceOrder("a humpback whale", 3)[0]).toBe("wikimedia");
+    // 8 Dec 2026 safety: Wikimedia is never used any more
+    for (const t of ["a humpback whale", "the surface of the moon", "old farm life in the 1950s"]) for (let i = 0; i < 8; i++) expect(sourceOrder(t, i)).not.toContain("wikimedia");
   });
   it("names only the sources really used", () => {
     expect(sourcesLine(["pexels", "nasa", "pexels"])).toContain("Pexels");

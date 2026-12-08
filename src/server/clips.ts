@@ -105,6 +105,7 @@ async function searchNasa(q: string, f: F): Promise<Cand[]> {
 
 // ---------- Internet Archive (Prelinger films that carry a public-domain mark only) ----------
 export const isPublicDomainUrl = (u: string) => /creativecommons\.org\/(publicdomain|licenses\/publicdomain)|publicdomain/i.test(u);
+const UNSAFE = /\b(sex\w*|hygiene|venereal|syphilis|gonorrh\w*|birth|childbirth|pregnan\w*|reproduct\w*|menstru\w*|puberty|nud\w*|naked|anatom\w*|surgery|surgical|medical|medicine|doctor|disease|operation|circumcis\w*|genital\w*|breast\w*|body|venereal|nurse)\b/i;
 async function searchArchive(q: string, f: F): Promise<Cand[]> {
   const params = new URLSearchParams({ q: `(${q}) AND mediatype:movies AND collection:prelinger`, rows: "12", output: "json" });
   params.append("fl[]", "identifier");
@@ -123,7 +124,9 @@ async function searchArchive(q: string, f: F): Promise<Cand[]> {
       urls: async () => {
         const r = await f(`https://archive.org/metadata/${encodeURIComponent(id)}`, { headers: { "user-agent": UA } });
         if (!r.ok) return [];
-        const meta = await j<{ metadata?: { licenseurl?: string }; files?: { name?: string; format?: string; size?: string }[] }>(r);
+        const meta = await j<{ metadata?: { licenseurl?: string; title?: unknown; subject?: unknown; description?: unknown }; files?: { name?: string; format?: string; size?: string }[] }>(r);
+        // 8 Dec 2026 SAFETY: skip old films about the body, sex, medicine or disease (some Prelinger films are sex-education or surgery films).
+        if (UNSAFE.test(JSON.stringify([meta?.metadata?.title, meta?.metadata?.subject, meta?.metadata?.description, id]))) return [];
         // Not every Prelinger film is public domain: only items carrying a public-domain / CC0 mark are used.
         if (!isPublicDomainUrl(meta?.metadata?.licenseurl ?? "")) return [];
         const mp4 = (meta?.files ?? [])
@@ -169,14 +172,14 @@ export function sourceOrder(text: string, index: number, visual?: string): DocSo
   // Old films are chosen from the scene's own picture idea only, not from the narration,
   // so a word like "past" in a sentence about owls cannot pull in unrelated old films.
   const oldText = visual === undefined ? text : visual;
-  if (SPACE.test(text)) return ["nasa", "pexels", "pixabay", "wikimedia", "archive"];
-  if (OLD.test(oldText)) return ["archive", "wikimedia", "pexels", "pixabay", "nasa"];
+  // 8 Dec 2026 SAFETY: Wikimedia Commons removed from every list (no safe-search; a medical/explicit-looking clip reached Wild Wonders on 7 Dec).
+  if (SPACE.test(text)) return ["nasa", "pexels", "pixabay", "archive"];
+  if (OLD.test(oldText)) return ["archive", "pexels", "pixabay", "nasa"];
   const base: DocSource[] = index % 2 === 0 ? ["pexels", "pixabay"] : ["pixabay", "pexels"];
   // Now and then start with a public-domain source so the video has a different look.
   // Old public-domain films (Internet Archive) are only used for history topics:
   // for nature topics they pulled in unrelated people, so they are left out here.
-  if (index % 7 === 3) return ["wikimedia", ...base, "nasa"];
-  return [...base, "wikimedia", "nasa"];
+  return [...base, "nasa"];
 }
 
 async function download(urls: string[], f: F): Promise<{ bytes: Uint8Array; url: string } | null> {
