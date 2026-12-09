@@ -470,6 +470,12 @@ const CH4_PHOTOS = {
   "171-banana-leaf-cook-ghost-elder-woman": { who: "f", must: [/banana|leaf|cook|matooke|woman|grandmother|kitchen|ghost|spirit/] },
   "172-rainy-street-umbrella-ghost-woman": { who: "any", must: [/rain|umbrella|street|town|crowd|walk|woman|ghost|spirit/] },
   "173-ox-plough-hillside-mist-spirit": { who: "m", must: [/ox|oxen|plough|plow|farmer|hill|hillside|mist|field|ghost|spirit/] },
+  "174-hand-pump-schoolgirl-bucket-reflection-old-woman": { who: "f", must: [/pump|water|bucket|girl|schoolgirl|reflection|well|ghost|spirit/] },
+  "175-bus-park-groundnut-seller-ghost-man-suit": { who: "f", must: [/groundnut|seller|bus|park|market|woman|passenger|ghost|spirit/] },
+  "176-duck-herder-boy-pond-water-spirit": { who: "m", must: [/duck|ducks|boy|pond|papyrus|water|swamp|ghost|spirit/] },
+  "177-thumb-piano-elder-ancestors-circle-mango-tree": { who: "m", must: [/thumb piano|lukeme|music|elder|old man|mzee|mango|tree|ancestor|ghost|spirit/] },
+  "178-pregnant-woman-tomato-basin-road-tall-spirit": { who: "f", must: [/pregnant|woman|tomato|tomatoes|road|basin|tall|thin|bush|ghost|spirit/] },
+  "179-phone-repair-kiosk-ghost-girl-window": { who: "m", must: [/phone|repair|kiosk|screen|boy|young man|shop|window|ghost|spirit/] },
 };
 // Photos with blood/claws/gore: never used as thumbnails, and used inside videos only when no gentler photo fits (YouTube age-restriction risk).
 const CH4_GORY = ["ghost-crawling", "woman-fallen-ghost", "ghost-over-girl-house", "boy-ghost-graveyard"];
