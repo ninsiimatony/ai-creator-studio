@@ -461,6 +461,15 @@ const CH4_PHOTOS = {
   "162-bus-conductor-ghost-passenger": { who: "m", must: [/bus|coach|conductor|passenger|passengers|seat|road|travel|ghost|spirit/] },
   "163-potter-clay-wheel-ghost-hands": { who: "f", must: [/pot|pots|potter|clay|wheel|hands|village|woman|ghost|spirit/] },
   "164-village-video-hall-ghost-audience": { who: "any", must: [/video|hall|cinema|movie|children|kids|audience|village|film|ghost|spirit/] },
+  "165-street-grill-ghost-boy": { who: "any", must: [/grill|roast|street|market|stall|skewer|meat|ghost|spirit|boy/] },
+  "166-scripture-reading-elder-under-tree-ghost": { who: "any", must: [/bible|scripture|reading|elder|tree|church|prayer|study|ghost|spirit/] },
+  "167-nursery-nap-room-ghost-woman": { who: "f", must: [/nursery|nap|sleep|children|kids|teacher|daycare|ghost|spirit|woman/] },
+  "168-groundnut-sorting-girls-ghost-hands": { who: "f", must: [/groundnut|peanut|sort|girl|girls|sisters|mat|hands|ghost|spirit/] },
+  "169-lake-porter-sack-ghost-twin": { who: "m", must: [/porter|sack|lake|port|carry|load|man|twin|ghost|spirit/] },
+  "170-barber-client-chair-ghost-brother": { who: "m", must: [/barber|haircut|salon|chair|client|brother|shop|ghost|spirit/] },
+  "171-banana-leaf-cook-ghost-elder-woman": { who: "f", must: [/banana|leaf|cook|matooke|woman|grandmother|kitchen|ghost|spirit/] },
+  "172-rainy-street-umbrella-ghost-woman": { who: "any", must: [/rain|umbrella|street|town|crowd|walk|woman|ghost|spirit/] },
+  "173-ox-plough-hillside-mist-spirit": { who: "m", must: [/ox|oxen|plough|plow|farmer|hill|hillside|mist|field|ghost|spirit/] },
 };
 // Photos with blood/claws/gore: never used as thumbnails, and used inside videos only when no gentler photo fits (YouTube age-restriction risk).
 const CH4_GORY = ["ghost-crawling", "woman-fallen-ghost", "ghost-over-girl-house", "boy-ghost-graveyard"];
