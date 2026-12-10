@@ -476,6 +476,16 @@ const CH4_PHOTOS = {
   "177-thumb-piano-elder-ancestors-circle-mango-tree": { who: "m", must: [/thumb piano|lukeme|music|elder|old man|mzee|mango|tree|ancestor|ghost|spirit/] },
   "178-pregnant-woman-tomato-basin-road-tall-spirit": { who: "f", must: [/pregnant|woman|tomato|tomatoes|road|basin|tall|thin|bush|ghost|spirit/] },
   "179-phone-repair-kiosk-ghost-girl-window": { who: "m", must: [/phone|repair|kiosk|screen|boy|young man|shop|window|ghost|spirit/] },
+  "180-boda-mechanic-spirit-reflection": { who: "m", must: [/mechanic|boda|motorbike|motorcycle|garage|workshop|repair|mirror|ghost|spirit/] },
+  "181-grandmother-sorting-beans-child-spirit": { who: "f", must: [/grandmother|grandma|beans|sorting|mat|courtyard|child|ghost|spirit/] },
+  "182-men-card-game-extra-hand": { who: "m", must: [/cards|card game|men|table|mango|tree|hand|ghost|spirit/] },
+  "183-woman-hair-salon-dryer-spirit": { who: "f", must: [/salon|hair|dryer|mirror|woman|ghost|spirit/] },
+  "184-boy-herding-goats-lake-ghost-woman": { who: "m", must: [/goat|goats|boy|herd|lake|shore|water|ghost|spirit/] },
+  "185-old-man-bicycle-bananas-twin-spirit": { who: "m", must: [/old man|elder|mzee|bicycle|bananas|matooke|road|twin|ghost|spirit/] },
+  "186-nurse-clinic-queue-ghost-baby": { who: "f", must: [/clinic|nurse|mothers|baby|waiting|bench|hospital|ghost|spirit/] },
+  "187-fisherman-sorting-nets-spirit-hands": { who: "m", must: [/fisherman|nets|net|jetty|lake|water|hands|ghost|spirit/] },
+  "188-girl-water-jerrycan-well-spirit-elder": { who: "f", must: [/girl|jerrycan|water|hill|path|banana|elder|ghost|spirit/] },
+  "189-shopkeeper-phone-charging-ghost-customer": { who: "any", must: [/kiosk|shopkeeper|vendor|phone|airtime|charging|customer|queue|ghost|spirit/] },
 };
 // Photos with blood/claws/gore: never used as thumbnails, and used inside videos only when no gentler photo fits (YouTube age-restriction risk).
 const CH4_GORY = ["ghost-crawling", "woman-fallen-ghost", "ghost-over-girl-house", "boy-ghost-graveyard"];
