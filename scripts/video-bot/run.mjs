@@ -486,6 +486,18 @@ const CH4_PHOTOS = {
   "187-fisherman-sorting-nets-spirit-hands": { who: "m", must: [/fisherman|nets|net|jetty|lake|water|hands|ghost|spirit/] },
   "188-girl-water-jerrycan-well-spirit-elder": { who: "f", must: [/girl|jerrycan|water|hill|path|banana|elder|ghost|spirit/] },
   "189-shopkeeper-phone-charging-ghost-customer": { who: "any", must: [/kiosk|shopkeeper|vendor|phone|airtime|charging|customer|queue|ghost|spirit/] },
+  "190-rooftop-solar-panel-installer-ghost-helper": { who: "m", must: [/roof|rooftop|solar|panel|installer|electrician|ladder|helper|ghost|spirit/] },
+  "191-village-chief-court-ghost-witness": { who: "any", must: [/chief|court|elders|village|meeting|council|witness|trial|ghost|spirit/] },
+  "192-girl-doing-homework-kerosene-ghost-sibling": { who: "f", must: [/girl|homework|kerosene|lamp|study|sister|sibling|exercise book|ghost|spirit/] },
+  "193-mukene-fish-drying-women-ghost-child": { who: "f", must: [/mukene|fish|drying|women|lake|shore|beach|child|ghost|spirit/] },
+  "194-bridal-shower-women-ghost-aunt": { who: "f", must: [/bridal|shower|wedding|women|aunt|bride|gomesi|party|ghost|spirit/] },
+  "195-pumpkin-farm-boy-wheelbarrow-tall-shadow-spirit": { who: "m", must: [/pumpkin|farm|boy|wheelbarrow|garden|shadow|tall|ghost|spirit/] },
+  "196-tourist-guide-murchison-falls-ghost-boatman": { who: "any", must: [/tourist|guide|murchison|falls|boat|boatman|nile|river|safari|ghost|spirit/] },
+  "197-primary-school-lunch-porridge-ghost-cook": { who: "any", must: [/school|lunch|porridge|cook|pupils|children|kitchen|ghost|spirit/] },
+  "198-boy-herding-turkeys-compound-ghost-elder": { who: "m", must: [/boy|turkey|turkeys|herding|compound|homestead|elder|ghost|spirit/] },
+  "199-mobile-money-agent-umbrella-ghost-customer": { who: "any", must: [/mobile money|agent|umbrella|kiosk|customer|queue|phone|airtime|ghost|spirit/] },
+  "200-woman-weaving-basket-papyrus-ghost-sister": { who: "f", must: [/woman|weaving|basket|papyrus|reed|sister|swamp|ghost|spirit/] },
+  "201-drummers-wedding-drum-ghost-dancer": { who: "any", must: [/drum|drummers|wedding|dance|dancer|celebration|ceremony|ghost|spirit/] },
 };
 // Photos with blood/claws/gore: never used as thumbnails, and used inside videos only when no gentler photo fits (YouTube age-restriction risk).
 const CH4_GORY = ["ghost-crawling", "woman-fallen-ghost", "ghost-over-girl-house", "boy-ghost-graveyard"];
