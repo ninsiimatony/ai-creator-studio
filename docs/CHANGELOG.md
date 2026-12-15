@@ -218,3 +218,6 @@ A private test video ("3 Scary Night Shift Stories", 18 min) proved the new form
 ## 15 Dec 2026 - Post Tony's own ready-made videos
 - New `scripts/video-bot/post-file.mjs` + `.github/workflows/post-video.yml`: uploads one video file Tony made himself to a chosen channel (public now, or scheduled with publish_at). Files are held on a separate branch `video-inbox` (folder inbox/). Nothing existing was changed or deleted.
 - First use: "Cenote" Part 1 and Part 2 (2 vertical Shorts) to channel 1.
+
+## 15 Dec 2026 - Bad clip guard
+- Wild Wonders shark run failed: a downloaded clip had no picture stream (ffmpeg "Stream map 0:v:0 matches no streams"). run.mjs now checks each clip with ffprobe and uses a plain background instead of stopping. Old copy: docs/run.mjs.v-before-badclip-guard.bak.

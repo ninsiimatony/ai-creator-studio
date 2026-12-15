@@ -1213,6 +1213,20 @@ async function main() {
       log(`Scene ${i + 1}: no clip (${e.message}); using a plain background`);
       clip = null;
     }
+    // Guard (15 Dec 2026): a downloaded clip with no picture stream (audio-only or broken) must not stop the whole video.
+    if (clip) {
+      try {
+        const vs = await run("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_type", "-of", "csv=p=0", clip]);
+        if (!vs.trim()) {
+          log(`Scene ${i + 1}: clip has no picture; using a plain background`);
+          if (!clipIsShared) await rm(clip, { force: true });
+          clip = null;
+        }
+      } catch {
+        log(`Scene ${i + 1}: clip could not be read; using a plain background`);
+        clip = null;
+      }
+    }
     const seg = path.join(WORK, `seg${id}.mp4`);
     const picMv = i % 4; // master upgrade: same 4 camera moves for Channel 3's pictures
     const picZoom = picMv === 1 ? `max(1.35-0.00025*on,1.0)` : `min(1.0+0.00025*on,1.35)`;
