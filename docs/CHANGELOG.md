@@ -214,3 +214,7 @@ A private test video ("3 Scary Night Shift Stories", 18 min) proved the new form
 - 2026-12-10: Night Tales Uganda (Ch4) photo library: +6 more new Gemini scenes today (hand pump girl, bus park groundnut seller, duck herder boy, thumb piano elder ancestors, pregnant woman on road, phone repair kiosk); library now 184 photos. Gemini works, about 13 per day. 6 repeats of existing scenes were skipped.
 - 2026-12-11: Night Tales Uganda (Ch4) photo library: +10 new Gemini scenes (boda mechanic, grandmother beans, card game, hair salon dryer, goat boy lake, bicycle bananas old man, clinic queue, net-mending fisherman, jerrycan girl, phone-charging kiosk); library now 194 photos. 3 more (school bus, pineapple seller, choir) did not save to Downloads.
 - 2026-12-14: Night Tales Uganda (Ch4) photo library: +12 new scenes (rooftop solar installer, village chief court, kerosene homework, mukene fish drying, bridal shower, pumpkin farm boy, Murchison guide, school porridge cook, turkey herder boy, mobile money agent, papyrus basket weaver, wedding drummers); library now 206.
+
+## 15 Dec 2026 - Post Tony's own ready-made videos
+- New `scripts/video-bot/post-file.mjs` + `.github/workflows/post-video.yml`: uploads one video file Tony made himself to a chosen channel (public now, or scheduled with publish_at). Files are held on a separate branch `video-inbox` (folder inbox/). Nothing existing was changed or deleted.
+- First use: "Cenote" Part 1 and Part 2 (2 vertical Shorts) to channel 1.

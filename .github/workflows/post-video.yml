@@ -1,0 +1,48 @@
+name: Post a ready-made video (Tony's own file)
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel 1-4"
+        required: true
+      inbox_branch:
+        description: "Branch that holds the file (folder inbox/)"
+        required: true
+      file_name:
+        description: "File name inside that release"
+        required: true
+      title:
+        required: true
+      description:
+        required: true
+      tags:
+        description: "Comma-separated tags"
+        required: false
+      publish_at:
+        description: "Optional UTC time to go public, e.g. 2026-12-15T17:00:00Z"
+        required: false
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.inbox_branch }}
+          path: inbox-checkout
+      - name: Upload to YouTube
+        env:
+          STUDIO_URL: https://youtube-automation-platform.ninsiimatony.workers.dev
+          AUTOMATION_SECRET: ${{ secrets.AUTOMATION_SECRET }}
+          CHANNEL: ${{ inputs.channel }}
+          FILE: inbox-checkout/inbox/${{ inputs.file_name }}
+          TITLE: ${{ inputs.title }}
+          DESCRIPTION: ${{ inputs.description }}
+          TAGS: ${{ inputs.tags }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
+        run: node scripts/video-bot/post-file.mjs
