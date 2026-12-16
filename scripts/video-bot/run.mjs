@@ -498,6 +498,19 @@ const CH4_PHOTOS = {
   "199-mobile-money-agent-umbrella-ghost-customer": { who: "any", must: [/mobile money|agent|umbrella|kiosk|customer|queue|phone|airtime|ghost|spirit/] },
   "200-woman-weaving-basket-papyrus-ghost-sister": { who: "f", must: [/woman|weaving|basket|papyrus|reed|sister|swamp|ghost|spirit/] },
   "201-drummers-wedding-drum-ghost-dancer": { who: "any", must: [/drum|drummers|wedding|dance|dancer|celebration|ceremony|ghost|spirit/] },
+  "202-baby-naming-ceremony-ghost-guest": { who: "any", must: [/baby|naming|ceremony|guests|family|relatives|village|ghost|spirit/] },
+  "203-boys-swimming-river-extra-head": { who: "m", must: [/boys|swimming|river|stream|water|splash|extra|head|ghost|spirit/] },
+  "204-girl-hopscotch-school-ghost-boy": { who: "f", must: [/girl|hopscotch|school|playground|boy|play|ghost|spirit/] },
+  "205-mechanic-engine-bonnet-hand-from-inside": { who: "m", must: [/mechanic|engine|bonnet|car|garage|hand|repair|ghost|spirit/] },
+  "206-moto-taxi-rider-helmet-ghost-passenger": { who: "any", must: [/boda|moto|taxi|rider|helmet|passenger|motorbike|road|ghost|spirit/] },
+  "207-mzee-chess-board-ghost-opponent": { who: "m", must: [/mzee|elder|old man|chess|draughts|board|game|opponent|ghost|spirit/] },
+  "208-night-askari-bicycle-bell-ghost-child": { who: "m", must: [/askari|guard|watchman|bicycle|bell|shop|duka|child|ghost|spirit/] },
+  "209-papyrus-reed-weaver-woman-water-spirit": { who: "f", must: [/papyrus|reed|weaver|weaving|woman|lake|water|hand|ghost|spirit/] },
+  "210-pharmacy-counter-ghost-customer-mirror": { who: "any", must: [/pharmacy|dispensary|counter|medicine|customer|mirror|ghost|spirit/] },
+  "211-tailor-girl-school-uniform-window-ghost": { who: "f", must: [/girl|school|uniform|study|reading|window|old woman|grandmother|ghost|spirit/] },
+  "212-tire-repair-boy-ghost-reflection": { who: "m", must: [/tire|tyre|puncture|repair|bicycle|boy|puddle|reflection|ghost|spirit/] },
+  "213-vegetable-seller-woman-cart-ghost-twin": { who: "f", must: [/vegetable|seller|woman|cart|market|cabbage|twin|sister|ghost|spirit/] },
+  "214-women-firewood-bundle-spirit-child-top": { who: "f", must: [/women|firewood|bundle|wood|path|village|child|spirit|ghost/] },
 };
 // Photos with blood/claws/gore: never used as thumbnails, and used inside videos only when no gentler photo fits (YouTube age-restriction risk).
 const CH4_GORY = ["ghost-crawling", "woman-fallen-ghost", "ghost-over-girl-house", "boy-ghost-graveyard"];

@@ -221,3 +221,6 @@ A private test video ("3 Scary Night Shift Stories", 18 min) proved the new form
 
 ## 15 Dec 2026 - Bad clip guard
 - Wild Wonders shark run failed: a downloaded clip had no picture stream (ffmpeg "Stream map 0:v:0 matches no streams"). run.mjs now checks each clip with ffprobe and uses a plain background instead of stopping. Old copy: docs/run.mjs.v-before-badclip-guard.bak.
+
+## 16 Dec 2026 - Ch4 photos +13
+- Night Tales Uganda photo library: +13 new different scenes (202-214: baby naming, river boys, hopscotch, car mechanic, boda passenger, omweso/chess elders, night askari, papyrus weaver, pharmacy, tailor girl window, puncture repair, vegetable cart, firewood women). Added to CH4_PHOTOS in run.mjs. Nothing deleted or overwritten. Library now 219 photos.
