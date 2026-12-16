@@ -224,3 +224,6 @@ A private test video ("3 Scary Night Shift Stories", 18 min) proved the new form
 
 ## 16 Dec 2026 - Ch4 photos +13
 - Night Tales Uganda photo library: +13 new different scenes (202-214: baby naming, river boys, hopscotch, car mechanic, boda passenger, omweso/chess elders, night askari, papyrus weaver, pharmacy, tailor girl window, puncture repair, vegetable cart, firewood women). Added to CH4_PHOTOS in run.mjs. Nothing deleted or overwritten. Library now 219 photos.
+
+## 16 Dec 2026 - Night Tales voice fix
+- Sunbird (Luganda voice) sometimes returned empty audio and the whole video failed 4 times (Part 3 island fisherman). Now each piece is retried 3 times, then cleaned, then split smaller; a piece that still fails is skipped (video fails only if more than 30% is missing). Backup: docs/run.mjs.v-before-sunbird-retry.bak. Syntax checked only; not yet proven on a real run.

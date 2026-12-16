@@ -266,22 +266,54 @@ function chunkText(text, max = 300) {
   if (cur.trim()) parts.push(cur.trim());
   return parts;
 }
+async function sunbirdOnePiece(piece, voice) {
+  const res = await sunbirdFetch("/tasks/audio/speech", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ text: piece, language: "lug", ...(voice ? { voice } : {}), response_mode: "stream" }),
+  });
+  const bytes = Buffer.from(await res.arrayBuffer());
+  return bytes.length < 1500 ? null : bytes;
+}
+// Tries the piece 3 times, then in smaller bits, then with plain letters only. Returns a list of audio buffers (maybe empty).
+async function sunbirdPieceSafe(piece, voice, depth = 0) {
+  for (let t = 0; t < 3; t++) {
+    try {
+      const b = await sunbirdOnePiece(piece, voice);
+      if (b) return [b];
+    } catch (e) { log("Sunbird voice error, trying again:", String(e.message).slice(-120)); }
+    await new Promise((r) => setTimeout(r, 2000 * (t + 1)));
+  }
+  const plain = piece.replace(/[^\p{L}\p{N}\s.,!?'-]/gu, " ").replace(/\s+/g, " ").trim();
+  if (plain && plain !== piece && depth < 2) {
+    const r = await sunbirdPieceSafe(plain, voice, depth + 1);
+    if (r.length) return r;
+  }
+  if (piece.length > 60 && depth < 3) {
+    const bits = chunkText(piece, Math.max(40, Math.floor(piece.length / 2)));
+    if (bits.length > 1) {
+      const out = [];
+      for (const b of bits) out.push(...(await sunbirdPieceSafe(b, voice, depth + 1)));
+      return out;
+    }
+  }
+  return [];
+}
 async function sunbirdSpeak(text, file) {
   const voice = await sunbirdPickVoice();
   const pieces = chunkText(text);
   const files = [];
+  let skipped = 0;
   for (let i = 0; i < pieces.length; i++) {
-    const res = await sunbirdFetch("/tasks/audio/speech", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ text: pieces[i], language: "lug", ...(voice ? { voice } : {}), response_mode: "stream" }),
-    });
-    const bytes = Buffer.from(await res.arrayBuffer());
-    if (bytes.length < 1500) throw new Error("Sunbird voice returned empty audio");
-    const f = `${file}.p${i}.audio`;
-    await writeFile(f, bytes);
-    files.push(f);
+    const bufs = await sunbirdPieceSafe(pieces[i], voice);
+    if (!bufs.length) { skipped++; log("Sunbird could not read one piece, skipping it:", pieces[i].slice(0, 60)); continue; }
+    for (let j = 0; j < bufs.length; j++) {
+      const f = `${file}.p${i}_${j}.audio`;
+      await writeFile(f, bufs[j]);
+      files.push(f);
+    }
   }
+  if (!files.length || skipped > pieces.length * 0.3) throw new Error("Sunbird voice returned empty audio");
   const list = file + ".list.txt";
   await writeFile(list, files.map((f) => `file '${f}'`).join("\n"));
   await run("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, "-ar", "44100", "-ac", "1", "-af", "loudnorm=I=-16:TP=-1.5:LRA=7,volume=1.5", "-f", "mp3", file]);
