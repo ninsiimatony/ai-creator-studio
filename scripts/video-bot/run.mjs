@@ -77,13 +77,14 @@ const EDGE_VOICES = WONDER
 const EDGE_VOICE = SCARY ? "en-US-ChristopherNeural" : EDGE_VOICES[[...TOPIC].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % EDGE_VOICES.length];
 let edgeFails = 0;
 let USED_KOKORO = false;
+let KOKORO_BACKUP_ON = false; // 17 Dec: true once the Kokoro backup voice replaced a blocked Edge voice
 let AI_ALLOWANCE_GONE = false; // set when Workers AI says the free daily allowance is used up
 // Kokoro: free, human-sounding voice (Apache-2.0) that runs on the runner's CPU. Used first for the channels in
 // KOKORO_CHANNELS (repo variable, default "3"), because it adds about 8 minutes per video and the private repo has
 // 2,000 free GitHub minutes a month. One fixed voice per channel so each channel sounds like itself.
 // (Functions, not constants: CHANNEL is defined further down this file.)
 const kokoroOn = () => (process.env.KOKORO_CHANNELS || "2,3").split(",").map((x) => x.trim()).includes(String(CHANNEL));
-const kokoroVoice = () => CHANNEL === 3 ? { voice: "bm_george", lang: "en-gb", speed: 0.95 } : CHANNEL === 2 ? { voice: "am_michael", lang: "en-us", speed: 0.9 } : { voice: "af_heart", lang: "en-us", speed: 0.97 };
+const kokoroVoice = () => CHANNEL === 3 ? { voice: "bm_george", lang: "en-gb", speed: 0.95 } : CHANNEL === 2 ? { voice: "am_michael", lang: "en-us", speed: 0.9 } : { voice: "am_michael", lang: "en-us", speed: 0.95 }; // 17 Dec: channel 1 backup voice is male, like its Edge voice
 let kokoro = null; // { proc, waiters, ready }
 let kokoroFails = 0;
 function kokoroStart() {
@@ -606,7 +607,7 @@ async function speak(text, file) {
       if (kokoroFails === 1 || kokoroFails === 3) log("Kokoro voice failed, using the next voice:", String(e.message).slice(-200));
     }
   }
-  if (edgeFails < 3) {
+  if (edgeFails < 3 && !KOKORO_BACKUP_ON) { // once the backup voice took over, keep one voice for the whole video
     try {
       const txt = file + ".txt";
       await writeFile(txt, text);
@@ -620,6 +621,21 @@ async function speak(text, file) {
     } catch (e) {
       edgeFails++;
       if (edgeFails === 1 || edgeFails === 3) log("natural voice failed, using fallback:", String(e.message).slice(-320));
+    }
+  }
+  // 17 Dec 2026: backup voice. If the Edge voice is blocked, use the free Kokoro voice (installed for channels 1-3)
+  // before the shared Workers AI voice, so one blocked voice does not stop the video or pause the other channels.
+  if (!kokoroOn() && CHANNEL !== 4 && kokoroFails < 3) {
+    try {
+      await kokoroSpeak(text, file);
+      if (!KOKORO_BACKUP_ON) log("Voice: Kokoro (backup)", kokoroVoice().voice);
+      USED_KOKORO = true;
+      KOKORO_BACKUP_ON = true;
+      kokoroFails = 0;
+      return;
+    } catch (e) {
+      kokoroFails++;
+      if (kokoroFails === 1 || kokoroFails === 3) log("Kokoro backup voice failed:", String(e.message).slice(-200));
     }
   }
   // Second choice: Google Cloud text-to-speech (works from cloud servers). Only used if a key is set.

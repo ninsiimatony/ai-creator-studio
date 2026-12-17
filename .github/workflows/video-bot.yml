@@ -50,13 +50,13 @@ jobs:
         run: sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core python3-pil && (python3 -m pip install --user --break-system-packages edge-tts || pip3 install --user edge-tts || true)
       # Kokoro free voice (Apache-2.0). Only for channels listed in the repo variable KOKORO_CHANNELS (default "2,3" since 5 Dec 2026: Little Hope Tales moved off the shared free AI voice allowance).
       - name: Cache the Kokoro voice model
-        if: contains(format(',{0},', vars.KOKORO_CHANNELS || '2,3'), format(',{0},', inputs.channel || '1'))
+        if: inputs.channel != '4' # 17 Dec 2026: installed for channels 1-3 (Kokoro is the backup voice when the Edge voice is blocked)
         uses: actions/cache@v4
         with:
           path: ~/kokoro
           key: kokoro-model-v1.0
       - name: Install the Kokoro voice
-        if: contains(format(',{0},', vars.KOKORO_CHANNELS || '2,3'), format(',{0},', inputs.channel || '1'))
+        if: inputs.channel != '4' # 17 Dec 2026: installed for channels 1-3 (Kokoro is the backup voice when the Edge voice is blocked)
         continue-on-error: true
         run: |
           python3 -m pip install --user --break-system-packages kokoro-onnx soundfile || pip3 install --user kokoro-onnx soundfile
