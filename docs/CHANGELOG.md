@@ -234,3 +234,6 @@ A private test video ("3 Scary Night Shift Stories", 18 min) proved the new form
 
 ## 21 Dec 2026 - Ch4 photos +13
 - Night Tales Uganda photo library: +13 new scenes (215-227: nsenene catcher, Katwe salt raker, bark cloth maker, cotton picker, carpenter chair, milkman, photo studio, tyre swing, vanilla farmer, school library, petrol station, Entebbe airport, shea nut tree). Added to CH4_PHOTOS in run.mjs. Made with Gemini. Nothing deleted or overwritten. Library now 232 photos.
+
+## 21 Dec 2026 - Ch4 photos +6 more (backup tools)
+- +6 new scenes (228-233: Karamoja granary and netball from ChatGPT; Sipi falls, crested cranes, canoe builder, spear and shield from Leonardo). Added to CH4_PHOTOS. Nothing deleted or overwritten. Library now 238 photos.

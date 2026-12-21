@@ -557,6 +557,12 @@ const CH4_PHOTOS = {
   "225-petrol-station-attendant-empty-car-ghost": { who: "f", must: [/petrol|fuel|station|attendant|car|driver|mirror|ghost|spirit/] },
   "226-entebbe-airport-traveller-ghost-grandmother": { who: "f", must: [/airport|entebbe|suitcase|travel|journey|abroad|grandmother|ghost|spirit/] },
   "227-shea-nut-grandmother-tree-spirit": { who: "f", must: [/shea|nuts|tree|grandmother|granddaughter|savanna|northern|face|ghost|spirit/] },
+  "228-karamoja-granary-grandmother-child-spirit": { who: "f", must: [/granary|store|grain|sorghum|karamoja|grandmother|child|ghost|spirit/] },
+  "229-netball-girls-extra-ghost-player": { who: "f", must: [/netball|girls|school|court|ball|player|match|ghost|spirit/] },
+  "230-sipi-falls-man-water-face": { who: "m", must: [/waterfall|falls|sipi|river|water|man|face|ghost|spirit/] },
+  "231-crested-cranes-old-man-spirit-woman": { who: "m", must: [/crane|cranes|wetland|swamp|old man|elder|mzee|woman|ghost|spirit/] },
+  "232-canoe-builder-ghost-fisherman": { who: "m", must: [/canoe|boat|builder|lake|shore|fisherman|ghost|spirit/] },
+  "233-grandfather-spear-shield-warrior-spirit": { who: "m", must: [/spear|shield|warrior|grandfather|grandson|boy|ancestor|ghost|spirit/] },
 };
 // Photos with blood/claws/gore: never used as thumbnails, and used inside videos only when no gentler photo fits (YouTube age-restriction risk).
 const CH4_GORY = ["ghost-crawling", "woman-fallen-ghost", "ghost-over-girl-house", "boy-ghost-graveyard"];
