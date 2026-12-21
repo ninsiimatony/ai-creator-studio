@@ -544,6 +544,19 @@ const CH4_PHOTOS = {
   "212-tire-repair-boy-ghost-reflection": { who: "m", must: [/tire|tyre|puncture|repair|bicycle|boy|puddle|reflection|ghost|spirit/] },
   "213-vegetable-seller-woman-cart-ghost-twin": { who: "f", must: [/vegetable|seller|woman|cart|market|cabbage|twin|sister|ghost|spirit/] },
   "214-women-firewood-bundle-spirit-child-top": { who: "f", must: [/women|firewood|bundle|wood|path|village|child|spirit|ghost/] },
+  "215-nsenene-catcher-floodlight-ghost": { who: "m", must: [/nsenene|grasshopper|floodlight|iron sheets|catcher|swarm|night|ghost|spirit/] },
+  "216-katwe-salt-raker-extra-worker-reflection": { who: "m", must: [/salt|katwe|raker|lake|worker|reflection|water|ghost|spirit/] },
+  "217-bark-cloth-maker-face-in-cloth": { who: "m", must: [/bark ?cloth|olubugo|mutuba|craftsman|mallet|ancestor|face|ghost|spirit/] },
+  "218-cotton-picker-woman-white-spirit": { who: "f", must: [/cotton|picker|teso|woman|field|farm|ghost|spirit/] },
+  "219-carpenter-new-chair-ghost-sitter": { who: "m", must: [/carpenter|chair|wood|furniture|workshop|old man|ghost|spirit/] },
+  "220-milkman-bicycle-cans-ghost-girl": { who: "m", must: [/milk|milkman|bicycle|cans|ankole|girl|hill|ghost|spirit/] },
+  "221-photo-studio-family-extra-ancestor": { who: "any", must: [/photo|photograph|studio|camera|family|picture|grandmother|ghost|spirit/] },
+  "222-empty-tyre-swing-ghost-girl": { who: "any", must: [/swing|tyre|tire|jacaranda|children|girl|compound|ghost|spirit/] },
+  "223-vanilla-farmer-woman-face-in-vines": { who: "f", must: [/vanilla|vine|vines|garden|farmer|woman|leaves|ghost|spirit/] },
+  "224-school-library-boy-hands-from-shelf": { who: "m", must: [/library|book|books|shelf|student|schoolboy|boy|ghost|spirit/] },
+  "225-petrol-station-attendant-empty-car-ghost": { who: "f", must: [/petrol|fuel|station|attendant|car|driver|mirror|ghost|spirit/] },
+  "226-entebbe-airport-traveller-ghost-grandmother": { who: "f", must: [/airport|entebbe|suitcase|travel|journey|abroad|grandmother|ghost|spirit/] },
+  "227-shea-nut-grandmother-tree-spirit": { who: "f", must: [/shea|nuts|tree|grandmother|granddaughter|savanna|northern|face|ghost|spirit/] },
 };
 // Photos with blood/claws/gore: never used as thumbnails, and used inside videos only when no gentler photo fits (YouTube age-restriction risk).
 const CH4_GORY = ["ghost-crawling", "woman-fallen-ghost", "ghost-over-girl-house", "boy-ghost-graveyard"];

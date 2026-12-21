@@ -231,3 +231,6 @@ A private test video ("3 Scary Night Shift Stories", 18 min) proved the new form
 ## 17 Dec 2026 - Channel check + backup voice
 - Found: 15 Dec Ch1/Ch2/Ch3 scheduled videos did not run and 16 Dec Ch2 did not run (main channels paused because the free Workers AI allowance was used up). 16 Dec Ch1 made no video: the Edge voice was blocked and the Workers AI backup voice was used up (run still showed green).
 - Fix: the free Kokoro voice is now installed for channels 1-3 and used as backup when Edge is blocked (channel 1 backup voice am_michael, male). Once the backup starts, the whole video keeps one voice. Backups: docs/run.mjs.v-before-kokoro-backup.bak, docs/video-bot.yml.v-before-kokoro-backup.bak. Syntax checked only; not yet proven on a real run.
+
+## 21 Dec 2026 - Ch4 photos +13
+- Night Tales Uganda photo library: +13 new scenes (215-227: nsenene catcher, Katwe salt raker, bark cloth maker, cotton picker, carpenter chair, milkman, photo studio, tyre swing, vanilla farmer, school library, petrol station, Entebbe airport, shea nut tree). Added to CH4_PHOTOS in run.mjs. Made with Gemini. Nothing deleted or overwritten. Library now 232 photos.
